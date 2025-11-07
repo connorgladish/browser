@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Miro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page" role="main">
+    <div class="logo" aria-hidden="true">
+      <span class="g-blue">M</span><span class="g-red">i</span><span class="g-yellow">r</span><span class="g-green">o</span>
+    </div>
+
+    <form id="searchForm" class="search" role="search" aria-label="Search">
+      <div class="search-input-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.49 21.49 20 15.5 14zM10 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+        </svg>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Search Miro or type a URL" />
+      </div>
+
+      <div class="buttons" role="group" aria-label="Search buttons">
+        <button class="btn" type="submit">Miro Search</button>
+        <button class="btn btn-light" id="lucky" type="button">I'm Feeling Lucky</button>
+      </div>
+    </form>
+
+    <button id="creatorBtn" class="btn btn-light creator-btn" type="button" aria-label="Created by CJ Gladish">Created by CJ Gladish</button>
+
+    <div id="searchingOverlay" class="overlay" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="spinner" role="status" aria-hidden="true"></div>
+        <div class="msg">Searching...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('searchForm');
+      const input = document.getElementById('q');
+      const overlay = document.getElementById('searchingOverlay');
+      const lucky = document.getElementById('lucky');
+      const creatorBtn = document.getElementById('creatorBtn');
+
+      const PRESETS = [
+        "UT Martin",
+        "CJ Gladish",
+        "OMORI",
+        "UT Martin athletics",
+        "Martin TN weather",
+        "Martin TN news",
+        "Radiohead",
+        "Mt. Fuji",
+        "Apple Pie",
+        "Do a barrel roll",
+        "zerg rush",
+        "askew",
+        "define serendipity"
+      ];
+
+      function goToGoogleSearch(query) {
+        const url = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+        window.location.href = url;
+      }
+
+      function doSearch(query, isLucky) {
+        if (!query && !isLucky) return;
+        overlay.style.display = 'flex';
+        setTimeout(() => {
+          if (isLucky) {
+            if (PRESETS && PRESETS.length > 0) {
+              const idx = Math.floor(Math.random() * PRESETS.length);
+              const randomChoice = PRESETS[idx];
+              goToGoogleSearch(randomChoice);
+            } else {
+              if (query) goToGoogleSearch(query);
+              else window.location.href = 'https://www.google.com';
+            }
+          } else {
+            goToGoogleSearch(query);
+          }
+        }, 450); 
+      }
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        doSearch(q, false);
+      });
+
+      lucky.addEventListener('click', () => {
+        doSearch(input.value.trim(), true);
+      });
+
+      creatorBtn.addEventListener('click', () => {
+        window.location.href = 'https://github.com/connorgladish';
+      });
+
+      window.addEventListener('load', () => input.focus());
+    })();
+  </script>
+</body>
+</html>
